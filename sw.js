@@ -1,8 +1,8 @@
 // Service worker: makes the app work offline (PWA-03).
 // IMPORTANT: change CACHE whenever any file in app/ changes, so phones pick up the new version.
 // It must equal "gp2-" + APP_VERSION in index.html (checked by tools/release-check.mjs).
-const CACHE = "gp2-2.1.0";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const CACHE = "gp2-2.2.0";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./martian-mono-latin.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
