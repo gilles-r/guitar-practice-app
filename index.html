@@ -27,7 +27,7 @@ if(/^https?:$/.test(location.protocol))document.write('<link rel="manifest" href
   src:url(./martian-mono-latin.woff2) format("woff2-variations"),url(./martian-mono-latin.woff2) format("woff2")}
 :root{
   --body:#E7E3D7; --panel:#F4F1E8; --line:#A39D8F; --ink:#26241F; --muted:#5F5B52;
-  --purple:#4B3F9E; --purple-d:#2F2670; --on-purple:#FFFFFF;
+  --purple:#4B3F9E; --purple-d:#2F2670; --on-purple:#FFFFFF; --brand:#4B3F9E;
   --lavender:#C4BEE6; --lavender-d:#9C94D0; --on-lavender:#26241F;
   --lcd-bg:#1A1922; --lcd-ink:#C9C2FF; --lcd-dim:#9590C8;
   --neck:#E1DCCD; --inlay:#C8C2B2;
@@ -39,7 +39,7 @@ if(/^https?:$/.test(location.protocol))document.write('<link rel="manifest" href
 }
 :root[data-theme=dark]{
   --body:#0B0D0C; --panel:#111513; --line:#38423D; --ink:#D9E2DC; --muted:#8B978F;
-  --purple:#8E82E0; --purple-d:#5A4FB0; --on-purple:#0B0D0C;
+  --purple:#8E82E0; --purple-d:#5A4FB0; --on-purple:#0B0D0C; --brand:#D9E2DC;
   --lavender:#352F63; --lavender-d:#4A4387; --on-lavender:#ECEAF5;
   --lcd-bg:#060807; --lcd-ink:#C9C2FF; --lcd-dim:#8F89C4;
   --neck:#171C19; --inlay:#2A322E;
@@ -61,21 +61,15 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2
 .mono{font-family:var(--mono)}
 
 /* ---------- Top bar: header + tab keys ---------- */
-.top{position:sticky;top:0;z-index:20;background:var(--body)}
+.top{position:sticky;top:0;z-index:20;background:var(--body);border-bottom:1px solid var(--line)}
 .app-header{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto;
   padding:calc(env(safe-area-inset-top) + 6px) 16px 6px}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.model{font:700 12px/1 var(--mono);letter-spacing:.08em;background:var(--purple);color:var(--on-purple);
-  padding:5px 7px;white-space:nowrap;flex:none}
-.brand-name{font:700 13px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
+.brand-name{font:800 15px/1 var(--font);letter-spacing:.3em;font-stretch:112.5%;color:var(--brand);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand-name span{font-weight:400;letter-spacing:.14em;font-stretch:87.5%;color:var(--muted)}
 .inst-tag{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--purple);border:1px solid var(--purple);
   padding:4px 6px;white-space:nowrap;flex:none}
-/* Three lines on an opaque band (no margins), so nothing shows through when content scrolls under the header. */
-.stripes{height:12px;background:linear-gradient(to bottom,var(--purple) 0 2px,var(--body) 2px 4px,var(--lavender) 4px 6px,
-  var(--body) 6px 8px,var(--line) 8px 10px,var(--body) 10px 12px)}
-.grille{width:40px;height:14px;flex:none;opacity:.55;
-  background-image:radial-gradient(var(--line) 1.3px,transparent 1.7px);background-size:6px 6px}
 
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:900px;margin:0 auto;padding:0 16px 10px}
 .key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;
@@ -88,13 +82,13 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--body);border-top:1px solid var(--line);
     padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-  .grille{display:none}
   .brand{gap:8px}
-  .brand-name{letter-spacing:.1em}
+  .brand-name{font-size:12px;letter-spacing:.16em}
+  .app-header{gap:8px}
+  .brand-name span{letter-spacing:.02em}
 }
 @media (min-width:720px){
   .key{flex-direction:row;gap:8px;font-size:12px;min-height:46px}
-  .top{border-bottom:1px solid var(--line)}
 }
 
 /* ---------- Layout ---------- */
@@ -230,7 +224,7 @@ details.more[open]>summary::before{content:"▾ "}
 .mini-led{width:9px;height:9px;border-radius:50%;background:var(--lcd-dim);opacity:.45}
 .mini-led.on{background:var(--lcd-ink);opacity:1;box-shadow:0 0 6px var(--lcd-ink)}
 .mini-led.down{background:#FFFFFF;box-shadow:0 0 8px var(--lcd-ink)}
-@media (max-width:419px){.top.mini-on .brand-name{display:none}}
+@media (max-width:419px){.top.mini-on .brand-name span{display:none}}
 
 /* ---------- Practice: metronome (compact: the whole tab fits one phone screen) ---------- */
 .tempo{display:flex;align-items:stretch;gap:8px;margin-bottom:10px}
@@ -467,10 +461,8 @@ details.more[open]>summary::before{content:"▾ "}
 <div class="top">
   <header class="app-header">
     <div class="brand">
-      <span class="model">GP-2</span>
+      <span class="brand-name">JIPPEN <span>// Guitar Practice</span></span>
       <span class="inst-tag" id="instTag" title="Bass mode is on (change in Settings)" hidden>BASS</span>
-      <span class="brand-name">Guitar Practice</span>
-      <span class="grille" aria-hidden="true"></span>
     </div>
     <button class="mini lcd" id="miniMetro" hidden aria-label="Metronome: start or stop" title="Metronome (Space)">
       <i class="mini-led" id="miniLed"></i><span id="miniState">▶</span><span class="glyph" id="miniUnit">♩</span><span id="miniBpm">100</span>
@@ -482,7 +474,6 @@ details.more[open]>summary::before{content:"▾ "}
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
     </button>
   </header>
-  <div class="stripes" aria-hidden="true"></div>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="key" role="tab" id="key-practice" aria-controls="tab-practice">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3.5 18h-13z"/><path d="M12 16l5-9"/><path d="M7 16h10"/></svg>Practice</button>
@@ -1022,7 +1013,7 @@ details.more[open]>summary::before{content:"▾ "}
 
 <script>
 "use strict";
-const APP_VERSION = "2.2.0";
+const APP_VERSION = "2.2.1";
 
 /* =====================================================================
    JS — Utilities
