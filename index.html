@@ -67,6 +67,8 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .brand-name{font:800 15px/1 var(--font);letter-spacing:.3em;font-stretch:112.5%;color:var(--brand);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand-name a{color:inherit;text-decoration:none}
+@media (hover:hover){.brand-name a:hover{color:var(--purple)}}
 .brand-name span{font-weight:400;letter-spacing:.14em;font-stretch:87.5%;color:var(--muted)}
 .inst-tag{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--purple);border:1px solid var(--purple);
   padding:4px 6px;white-space:nowrap;flex:none}
@@ -461,7 +463,7 @@ details.more[open]>summary::before{content:"▾ "}
 <div class="top">
   <header class="app-header">
     <div class="brand">
-      <span class="brand-name">JIPPEN <span>// Guitar Practice</span></span>
+      <span class="brand-name"><a href="https://jippen.be/lab/" title="Back to the Lab on jippen.be">JIPPEN</a> <span>// Guitar Practice</span></span>
       <span class="inst-tag" id="instTag" title="Bass mode is on (change in Settings)" hidden>BASS</span>
     </div>
     <button class="mini lcd" id="miniMetro" hidden aria-label="Metronome: start or stop" title="Metronome (Space)">
@@ -1013,7 +1015,7 @@ details.more[open]>summary::before{content:"▾ "}
 
 <script>
 "use strict";
-const APP_VERSION = "2.2.1";
+const APP_VERSION = "2.2.2";
 
 /* =====================================================================
    JS — Utilities
